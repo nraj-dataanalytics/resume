@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nandani Raj — Business Data Analyst</title>
+  <meta name="description" content="Business Data Analyst — SQL, Power BI, Healthcare Analytics, Power Platform. MS Business Analytics, University of New Haven.">
+  <meta property="og:title" content="Nandani Raj | Business Data Analyst">
+  <meta property="og:description" content="Most analysts tell you what happened. I focus on why it happened and what to do next.">
+  <meta property="og:image" content="thumbnail.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ─── Page shell ─── */
+    html, body {
+      min-height: 100%;
+      background: #eef0f3;
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2.5rem 1rem 4rem;
+    }
+
+    /* ─── The document card ─── */
+    .resume {
+      width: 100%;
+      max-width: 860px;
+      background: #ffffff;
+      box-shadow:
+        0 1px 3px rgba(0,0,0,0.06),
+        0 6px 24px rgba(0,0,0,0.09),
+        0 20px 60px rgba(0,0,0,0.07);
+      border-radius: 4px;
+      padding: 3.2rem 3.5rem;
+      position: relative;
+      /* subtle left accent */
+      border-left: 3px solid #1a56a0;
+    }
+
+    /* ─── Download button (fixed) ─── */
+    .dl-btn {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      background: #1a56a0;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem 0.85rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 20px rgba(26,86,160,0.35);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      writing-mode: horizontal-tb;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .dl-btn:hover {
+      background: #144080;
+      transform: translateY(calc(-50% - 2px));
+      box-shadow: 0 8px 28px rgba(26,86,160,0.45);
+    }
+    .dl-btn svg { flex-shrink: 0; }
+
+    /* ─── Header ─── */
+    .r-header {
+      text-align: center;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px solid #1a56a0;
+    }
+
+    .r-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #0f1b2d;
+      line-height: 1;
+      margin-bottom: 0.55rem;
+    }
+
+    .r-contact {
+      font-size: 0.8rem;
+      color: #4a5568;
+      line-height: 1.7;
+    }
+    .r-contact a {
+      color: #1a56a0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .r-contact a:hover { text-decoration: underline; }
+    .r-contact .sep {
+      color: #9aa5b4;
+      margin: 0 0.35rem;
+    }
+
+    /* ─── Section wrapper ─── */
+    .r-section {
+      margin-bottom: 1.25rem;
+    }
+
+    /* ─── Section heading ─── */
+    .r-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1a56a0;
+      border-bottom: 1.5px solid #1a56a0;
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+
+    /* ─── Summary ─── */
+    .r-summary {
+      font-size: 0.84rem;
+      color: #2d3748;
+      line-height: 1.75;
+    }
+    .r-summary strong { color: #0f1b2d; }
+
+    /* ─── Education ─── */
+    .r-edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.25rem;
+    }
+    .r-edu-degree {
+      font-size: 0.85rem;
+      color: #1a1a2e;
+    }
+    .r-edu-degree strong { font-weight: 700; }
+    .r-edu-date {
+      font-size: 0.8rem;
+      color: #718096;
+      font-style: italic;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* ─── Skills ─── */
+    .r-skills-table {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 0.35rem 0.75rem;
+    }
+    .r-skill-cat {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1a56a0;
+      padding-top: 0.05rem;
+    }
+    .r-skill-list {
+      font-size: 0.8rem;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    /* ─── Experience ─── */
+    .r-job {
+      margin-bottom: 1rem;
+    }
+    .r-job:last-child { margin-bottom: 0; }
+
+    .r-job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+    }
+    .r-job-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f1b2d;
+    }
+    .r-job-company {
+      font-weight: 400;
+      color: #374151;
+    }
+    .r-job-date {
+      font-size: 0.8rem;
+      color: #718096;
+      font-style: italic;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    .r-bullets {
+      list-style: none;
+      padding-left: 0.1rem;
+    }
+    .r-bullets li {
+      position: relative;
+      padding-left: 1.1rem;
+      font-size: 0.82rem;
+      color: #374151;
+      line-height: 1.7;
+      margin-bottom: 0.2rem;
+    }
+    .r-bullets li::before {
+      content: '•';
+      position: absolute;
+      left: 0.1rem;
+      color: #1a56a0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .r-bullets li strong { color: #0f1b2d; }
+
+    /* ─── Projects ─── */
+    .r-project {
+      margin-bottom: 0.9rem;
+    }
+    .r-project:last-child { margin-bottom: 0; }
+
+    .r-project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.2rem;
+      margin-bottom: 0.3rem;
+    }
+    .r-project-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0f1b2d;
+    }
+    .r-project-tools {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #718096;
+      font-style: italic;
+      margin-left: 0.4rem;
+    }
+    .r-project-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1a56a0;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .r-project-link:hover { text-decoration: underline; }
+
+    /* ─── Print CSS ─── */
+    @media print {
+      html, body {
+        background: white;
+        padding: 0;
+      }
+      .resume {
+        box-shadow: none;
+        border-radius: 0;
+        border-left: none;
+        max-width: 100%;
+        padding: 1.5rem 2rem;
+      }
+      .dl-btn { display: none; }
+    }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 700px) {
+      body { padding: 1rem 0.5rem 3rem; }
+      .resume { padding: 2rem 1.5rem; }
+      .dl-btn {
+        position: fixed;
+        right: auto;
+        bottom: 1.2rem;
+        left: 50%;
+        top: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        writing-mode: horizontal-tb;
+        border-radius: 50px;
+        padding: 0.75rem 1.5rem;
+        white-space: nowrap;
+      }
+      .dl-btn:hover { transform: translateX(-50%) translateY(-2px); }
+      .r-skills-table { grid-template-columns: 130px 1fr; }
+      .r-edu-row, .r-job-header, .r-project-header { flex-wrap: wrap; }
+      .r-edu-date, .r-job-date { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Download Button ── -->
+<button class="dl-btn" onclick="window.print()" title="Download / Print as PDF">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </svg>
+  Download<br>Resume
+</button>
+
+<!-- ══════════════════════════════════════ -->
+<!--           RESUME DOCUMENT            -->
+<!-- ══════════════════════════════════════ -->
+<div class="resume">
+
+  <!-- Header -->
+  <header class="r-header">
+    <div class="r-name">Nandani Raj</div>
+    <div class="r-contact">
+      New Haven, CT
+      <span class="sep">·</span>
+      (203) 435-8407
+      <span class="sep">·</span>
+      <a href="mailto:nraj2@unh.newhaven.edu">nraj2@unh.newhaven.edu</a>
+      <span class="sep">·</span>
+      <a href="https://www.linkedin.com/in/nandaniraj15/" target="_blank">LinkedIn</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/nraj-dataanalytics" target="_blank">GitHub</a>
+      <span class="sep">·</span>
+      <a href="https://nrajdataanalytics.com/" target="_blank">Portfolio</a>
+    </div>
+  </header>
+
+  <!-- Summary -->
+  <section class="r-section">
+    <div class="r-section-title">Summary</div>
+    <p class="r-summary">
+      Most analysts tell you what happened. I focus on <em>why</em> it happened and what to do next.
+      With experience spanning healthcare payer analytics, financial reporting, retail operations,
+      business process automation, and cross-functional stakeholder work, I translate complex,
+      multi-source data into outputs that are accurate, traceable, and ready for decisions that matter.
+      My work has supported decision-making across <strong>5+ business functions</strong>, helping stakeholders
+      improve reporting consistency, strengthen operational visibility, and make confident,
+      data-driven decisions.
+    </p>
+  </section>
+
+  <!-- Education -->
+  <section class="r-section">
+    <div class="r-section-title">Education</div>
+    <div class="r-edu-row">
+      <div class="r-edu-degree">
+        <strong>MS Business Analytics</strong> — University of New Haven
+      </div>
+      <div class="r-edu-date">Aug 2024 – May 2026</div>
+    </div>
+    <div class="r-edu-row">
+      <div class="r-edu-degree">
+        <strong>B.Com (Honors), Finance &amp; Business Analytics</strong> — Jain University
+      </div>
+      <div class="r-edu-date">Jun 2019 – Jun 2022</div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="r-section">
+    <div class="r-section-title">Skills</div>
+    <div class="r-skills-table">
+      <div class="r-skill-cat">Data &amp; Analytics:</div>
+      <div class="r-skill-list">SQL · T-SQL · Oracle SQL · Data Profiling · Data Validation · Data Reconciliation · Root-Cause Analysis · ETL · Source-to-Target Mapping · Stored Procedures · Ad Hoc Analysis</div>
+
+      <div class="r-skill-cat">BI &amp; Reporting:</div>
+      <div class="r-skill-list">Power BI · Tableau · SSRS · Advanced Excel · KPI Dashboarding · Data Visualization · Performance Reporting · Stakeholder Reporting · Report Automation</div>
+
+      <div class="r-skill-cat">Business Analysis:</div>
+      <div class="r-skill-list">Requirements Gathering · Process Documentation · Business Process Mapping · Test Cases · UAT · QA Collaboration · Cross-Functional Stakeholder Communication</div>
+
+      <div class="r-skill-cat">Power Platform &amp; Tools:</div>
+      <div class="r-skill-list">Power Apps · Power Automate · SharePoint · Approval Workflows · Workflow Automation · Python (pandas, scikit-learn, SHAP, Streamlit) · R · SSIS · SQL Server · GitHub</div>
+
+      <div class="r-skill-cat">Domain Knowledge:</div>
+      <div class="r-skill-list">Healthcare Payer Analytics · Claims Data · Prior Authorization · Financial Reporting · Retail Operations · Demand Forecasting · Operational Process Improvement</div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="r-section">
+    <div class="r-section-title">Professional Experience</div>
+
+    <div class="r-job">
+      <div class="r-job-header">
+        <div class="r-job-title">
+          Senior Data Analyst
+          <span class="r-job-company"> — Unosis IT Solutions</span>
+        </div>
+        <div class="r-job-date">Jul 2023 – Jul 2024</div>
+      </div>
+      <ul class="r-bullets">
+        <li>Improved reporting turnaround time by <strong>30%</strong> by designing Power BI and Excel tracking dashboards that standardized recurring operational outputs across teams.</li>
+        <li>Validated and reconciled large operational datasets using SQL and Excel — uncovering inconsistencies before they reached stakeholders and reduced manual corrections over time.</li>
+        <li>Reduced manual reporting effort by <strong>25%</strong> by standardizing data collection, validation, and documentation workflows across cross-functional reporting cycles.</li>
+        <li>Translated business reporting needs into data requirements, validation logic, and clear documentation — bridging the gap between technical teams and business decision-makers.</li>
+      </ul>
+    </div>
+
+    <div class="r-job">
+      <div class="r-job-header">
+        <div class="r-job-title">
+          Data Analyst Intern
+          <span class="r-job-company"> — Salt Pepper Media</span>
+        </div>
+        <div class="r-job-date">Jan 2023 – Jun 2023</div>
+      </div>
+      <ul class="r-bullets">
+        <li>Built SQL queries and Tableau dashboards to track campaign performance metrics, cutting manual reporting time and giving marketing teams a clearer view of what was working.</li>
+        <li>Cleaned and validated customer and campaign datasets, improving input reliability for recurring performance reports used in business decision-making.</li>
+        <li>Gathered stakeholder requirements and converted them into structured reports and dashboards that non-technical teams could understand and act on independently.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="r-section">
+    <div class="r-section-title">Projects</div>
+
+    <div class="r-project">
+      <div class="r-project-header">
+        <div>
+          <span class="r-project-title">Prior Authorization Intelligence System (PAIS)</span>
+          <span class="r-project-tools">Python · SQL · Power BI · Streamlit</span>
+        </div>
+        <a href="https://github.com/nraj-dataanalytics/prior-authorization-intelligence-system" target="_blank" class="r-project-link">Live Demo →</a>
+      </div>
+      <ul class="r-bullets">
+        <li>Built an end-to-end healthcare payer analytics system — from raw synthetic prior authorization data to SQL-driven KPI reporting, denial root-cause analysis, SLA compliance tracking, and CMS-0057-F public metrics — the kind of system that shows what a payer's PA operation actually looks like under the hood.</li>
+        <li>Trained predictive models to flag which authorization requests are most likely to be delayed or denied before they escalate — with explainable outputs and a Streamlit app that turns model results into actionable workflow routing guidance.</li>
+        <li>Designed a four-page Power BI dashboard giving payer ops teams a single view of bottlenecks, denial patterns, provider friction points, and regulatory compliance status.</li>
+      </ul>
+    </div>
+
+    <div class="r-project">
+      <div class="r-project-header">
+        <div>
+          <span class="r-project-title">Misleading GMV Promotion Analysis</span>
+          <span class="r-project-tools">Python · SQL · Causal Analytics</span>
+        </div>
+        <a href="https://misleading-gmv-promotion-analysis.netlify.app" target="_blank" class="r-project-link">Live Site →</a>
+      </div>
+      <ul class="r-bullets">
+        <li>A promotion appeared to drive strong growth — until I looked closer. Applied causal Difference-in-Differences methodology to separate real lift from timing effects and selection bias, revealing the actual business impact was a fraction of what top-line metrics suggested. Built as a public case study on why good analysis asks harder questions.</li>
+        <li>Identified selection bias and seasonal timing as the primary drivers inflating the apparent result — a finding that changes how a business should evaluate and design future campaigns.</li>
+      </ul>
+    </div>
+  </section>
+
+</div><!-- /.resume -->
+
+<script>
+  // Keyboard shortcut: Ctrl/Cmd + P already triggers print natively.
+  // Ctrl/Cmd + D as shortcut for download button too.
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+      e.preventDefault();
+      window.print();
+    }
+  });
+</script>
+
+</body>
+</html>
